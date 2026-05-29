@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじめてのClaude Design｜中学生でもわかる使い方ガイド</title>
+<style>
+  :root{
+    --coral:#D97757; --coral-dark:#C2410C; --coral-soft:#F6E0D4;
+    --ink:#2B2A28; --ink-soft:#5C574F; --line:#E8E1D6;
+    --paper:#FBF9F5; --card:#FFFFFF; --cream:#F3ECE0;
+    --blue:#3B82C4; --green:#3E9D6B; --yellow:#E8B23A;
+    --shadow:0 6px 24px rgba(80,60,40,.10);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  /* ===== ヒーロー ===== */
+  .hero{
+    background:linear-gradient(160deg,#FCEEE4 0%,#F6E0D4 55%,#EFD6C5 100%);
+    padding:64px 20px 72px;text-align:center;border-bottom:4px solid var(--coral);
+  }
+  .hero .badge{
+    display:inline-block;background:var(--coral);color:#fff;font-weight:700;
+    font-size:14px;padding:6px 16px;border-radius:999px;letter-spacing:.04em;margin-bottom:20px;
+  }
+  .hero h1{font-size:40px;line-height:1.3;letter-spacing:.01em;margin-bottom:10px}
+  .hero h1 .hl{color:var(--coral-dark)}
+  .hero .sub{font-size:18px;color:var(--ink-soft);max-width:640px;margin:14px auto 0}
+  .hero .robot{font-size:64px;margin-bottom:8px}
+
+  /* ===== もくじ ===== */
+  .toc{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 30px;margin:-40px auto 0;position:relative;z-index:2;
+  }
+  .toc h2{font-size:17px;color:var(--coral-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .toc ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .toc li{counter-increment:t;font-size:15px}
+  .toc li a{color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .toc li a:hover{color:var(--coral-dark)}
+  .toc li a::before{content:counter(t);background:var(--coral-soft);color:var(--coral-dark);font-weight:700;
+    min-width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+  @media(max-width:620px){.toc ol{grid-template-columns:1fr}}
+
+  /* ===== セクション共通 ===== */
+  section{padding:48px 0 8px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .sec-num{background:var(--coral);color:#fff;font-weight:800;font-size:20px;
+    width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  h2.title{font-size:27px;line-height:1.35}
+  .lead{font-size:17px;color:var(--ink-soft);margin:14px 0 6px}
+  p{margin:12px 0;font-size:16.5px}
+  strong{color:var(--coral-dark)}
+
+  /* ===== たとえボックス ===== */
+  .tatoe{
+    background:#EAF3FB;border-left:6px solid var(--blue);border-radius:12px;
+    padding:16px 20px;margin:18px 0;font-size:16px;
+  }
+  .tatoe b{color:var(--blue)}
+  .note{
+    background:#FFF7E6;border-left:6px solid var(--yellow);border-radius:12px;
+    padding:16px 20px;margin:18px 0;font-size:16px;
+  }
+  .note b{color:#B7860B}
+  .warn{
+    background:#FDEEEC;border-left:6px solid var(--coral);border-radius:12px;
+    padding:16px 20px;margin:18px 0;font-size:16px;
+  }
+
+  /* ===== カードグリッド ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:22px 0}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;
+    box-shadow:0 2px 8px rgba(80,60,40,.05);transition:.2s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--coral-soft)}
+  .card .ico{font-size:30px;display:block;margin-bottom:8px}
+  .card .ttl{font-weight:700;font-size:16px;margin-bottom:4px}
+  .card .desc{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+
+  /* ===== ステップ ===== */
+  .steps{margin:24px 0;counter-reset:s}
+  .step{display:flex;gap:18px;margin-bottom:14px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px rgba(80,60,40,.04);counter-increment:s}
+  .step::before{content:counter(s);background:linear-gradient(135deg,var(--coral),var(--coral-dark));
+    color:#fff;font-weight:800;font-size:22px;min-width:48px;height:48px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .step .body h3{font-size:18px;margin-bottom:4px}
+  .step .body p{margin:4px 0;font-size:15.5px;color:var(--ink-soft)}
+
+  /* ===== 操作 4つ ===== */
+  .ops{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  .op{background:var(--cream);border-radius:16px;padding:20px}
+  .op .ico{font-size:28px}
+  .op h3{font-size:17px;margin:8px 0 4px}
+  .op p{font-size:15px;color:var(--ink-soft);margin:0}
+  @media(max-width:620px){.ops{grid-template-columns:1fr}}
+
+  /* ===== コツ・チェックリスト ===== */
+  .tips{list-style:none;margin:20px 0}
+  .tips li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+    padding:14px 18px 14px 50px;margin-bottom:10px;position:relative;font-size:16px}
+  .tips li::before{content:"✓";position:absolute;left:16px;top:13px;color:#fff;background:var(--green);
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+
+  .cautions{list-style:none;margin:20px 0}
+  .cautions li{background:#FDEEEC;border-radius:12px;padding:14px 18px 14px 50px;margin-bottom:10px;position:relative;font-size:16px}
+  .cautions li::before{content:"!";position:absolute;left:16px;top:13px;color:#fff;background:var(--coral);
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+
+  /* ===== 用語集 ===== */
+  .glossary{margin:20px 0}
+  .gl{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  .gl dt{font-weight:800;color:var(--coral-dark);font-size:16.5px;margin-bottom:3px}
+  .gl dd{font-size:15.5px;color:var(--ink-soft)}
+
+  /* ===== 料金テーブル ===== */
+  .plan{width:100%;border-collapse:collapse;margin:20px 0;background:var(--card);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:15.5px}
+  .plan th,.plan td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  .plan th{background:var(--coral);color:#fff;font-size:15px}
+  .plan tr:last-child td{border-bottom:none}
+  .plan .ok{color:var(--green);font-weight:700}
+  .plan .ng{color:var(--coral-dark);font-weight:700}
+
+  /* ===== まとめ ===== */
+  .cta{background:linear-gradient(160deg,#FCEEE4,#EFD6C5);
+    border-radius:24px;padding:40px 32px;text-align:center;margin:30px 0 10px;border:2px solid var(--coral-soft)}
+  .cta h2{font-size:26px;margin-bottom:10px}
+  .cta p{font-size:16.5px;color:var(--ink-soft);max-width:560px;margin:10px auto}
+  .cta .go{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:18px;
+    text-decoration:none;padding:16px 38px;border-radius:999px;margin-top:18px;box-shadow:var(--shadow);transition:.2s}
+  .cta .go:hover{background:var(--coral-dark);transform:translateY(-2px)}
+
+  footer{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:13.5px;border-top:1px solid var(--line);margin-top:30px}
+  footer .logo{font-weight:800;color:var(--coral-dark);font-size:15px}
+
+  hr.soft{border:none;border-top:1px solid var(--line);margin:40px 0}
+  .kana{font-size:.78em;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<!-- ===== ヒーロー ===== -->
+<div class="hero">
+  <div class="robot">🎨🤖</div>
+  <div class="badge">中学生でもわかる ぜんぶ入りガイド</div>
+  <h1>はじめての<br><span class="hl">Claude Design</span><span style="font-size:.6em">（クロード デザイン）</span></h1>
+  <p class="sub">むずかしい言葉はぜんぶ言いかえました。<br>「AIとおしゃべりするだけで、スライドやWebページが作れる道具」の使い方を、最初から最後まで案内します。</p>
+</div>
+
+<div class="wrap">
+
+<!-- ===== もくじ ===== -->
+<nav class="toc">
+  <h2>📖 もくじ（読みたいところへジャンプ）</h2>
+  <ol>
+    <li><a href="#s1">Claude Designってなに？</a></li>
+    <li><a href="#s2">どんなものが作れるの？</a></li>
+    <li><a href="#s3">使うのにお金はかかる？</a></li>
+    <li><a href="#s4">はじめ方（3ステップ）</a></li>
+    <li><a href="#s5">基本の使い方（4つの操作）</a></li>
+    <li><a href="#s6">AIに渡せる「材料」</a></li>
+    <li><a href="#s7">デザインシステムって何？</a></li>
+    <li><a href="#s8">作ったものの出し方</a></li>
+    <li><a href="#s9">上手に使う5つのコツ</a></li>
+    <li><a href="#s10">気をつけること</a></li>
+    <li><a href="#s11">むずかしい言葉 へんしんコーナー</a></li>
+    <li><a href="#s12">まとめ・最初の一歩</a></li>
+  </ol>
+</nav>
+
+<!-- ===== 1 ===== -->
+<section id="s1">
+  <div class="sec-head"><div class="sec-num">1</div><h2 class="title">Claude Designってなに？</h2></div>
+  <p class="lead">ひとことで言うと——<strong>AI（エーアイ）とチャットでおしゃべりするだけで、スライドやWebページなどの「見た目のあるもの」を作ってくれる道具</strong>です。</p>
+  <p>「Claude（クロード）」というかしこいAIを作っている会社（Anthropic／アンソロピック）が、2026年4月に発表した新しい機能です。絵が描けなくても、パソコンにくわしくなくても大丈夫。<strong>やりたいことを日本語で書くだけ</strong>で、AIが形にしてくれます。</p>
+  <div class="tatoe">
+    <b>💡 たとえると…</b><br>
+    あなたが「青を基調にした、部活の新入生かんゆうポスターを作って」とお願いすると、デザインが得意な友だちが、その場でサッと下書きを見せてくれる——そんなイメージです。気に入らなければ「もっと明るく」「文字を大きく」と言うだけで、何度でも直してくれます。
+  </div>
+  <div class="note">
+    <b>📺 画面はどうなってる？</b><br>
+    画面は<strong>左右の2つ</strong>に分かれています。<b>左</b>はAIと話す「チャット欄」、<b>右</b>は作ったデザインが映る「キャンバス（＝大きな画用紙）」。左でお願いすると、右の画用紙にデザインがどんどん現れます。
+  </div>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 2 ===== -->
+<section id="s2">
+  <div class="sec-head"><div class="sec-num">2</div><h2 class="title">どんなものが作れるの？</h2></div>
+  <p class="lead">「文字」と「配置（どこに何を置くか）」が組み合わさったものが得意です。たとえば…</p>
+  <div class="grid">
+    <div class="card"><span class="ico">📊</span><div class="ttl">スライド・発表資料</div><div class="desc">授業の発表やプレゼンに使う紙芝居のような資料</div></div>
+    <div class="card"><span class="ico">🌐</span><div class="ttl">Webページ（LP）</div><div class="desc">商品やイベントを1ページで紹介する縦長のサイト</div></div>
+    <div class="card"><span class="ico">📱</span><div class="ttl">アプリの画面</div><div class="desc">スマホアプリの「見た目」の見本</div></div>
+    <div class="card"><span class="ico">🕹️</span><div class="ttl">さわれる試作品</div><div class="desc">ボタンを押すと動く「お試し版」（プロトタイプ）</div></div>
+    <div class="card"><span class="ico">📸</span><div class="ttl">SNSの画像</div><div class="desc">インスタの投稿やバナーなどの画像</div></div>
+    <div class="card"><span class="ico">🖼️</span><div class="ttl">ポスター・チラシ</div><div class="desc">告知ポスターやワンページャー（1枚もの）</div></div>
+    <div class="card"><span class="ico">💼</span><div class="ttl">ピッチ資料</div><div class="desc">アイデアを売りこむための提案スライド</div></div>
+    <div class="card"><span class="ico">📋</span><div class="ttl">入力フォーム</div><div class="desc">アンケートや申しこみ画面のデザイン</div></div>
+  </div>
+  <p>このほか、グラフが並ぶ「ダッシュボード」や、商品のもけい（モックアップ）なども作れます。<strong>「見た目をきれいに整えたいもの」なら、たいてい相談できる</strong>と覚えておけばOKです。</p>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 3 ===== -->
+<section id="s3">
+  <div class="sec-head"><div class="sec-num">3</div><h2 class="title">使うのにお金はかかる？</h2></div>
+  <p class="lead">Claude Designは、Claudeの<strong>有料プランに入っている人</strong>が使えます。追加のお金はかからず、プラン料金の中で使えます。</p>
+  <table class="plan">
+    <tr><th>プラン</th><th>Claude Designは使える？</th></tr>
+    <tr><td>無料プラン</td><td class="ng">✗ 使えません</td></tr>
+    <tr><td>Pro（プロ）</td><td class="ok">✓ 使えます</td></tr>
+    <tr><td>Max（マックス）</td><td class="ok">✓ 使えます</td></tr>
+    <tr><td>Team（チーム）</td><td class="ok">✓ 使えます</td></tr>
+    <tr><td>Enterprise（会社向け）</td><td class="ok">△ 使えるが、最初は管理者がスイッチをONにする必要あり</td></tr>
+  </table>
+  <div class="note">
+    <b>⏳ 1週間あたりの使える量にかぎりがあります。</b><br>
+    Claude Designは、ふつうのチャットとは<strong>別に</strong>「1週間でこれだけ」という上限が決まっています。たくさん作ると途中で上限に届くことがあるので、大事な作品から作るのがおすすめです。
+  </div>
+  <p class="kana">※ いまは「リサーチプレビュー（お試し公開）」という段階です。中身はこれからどんどん良くなっていきます。</p>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 4 ===== -->
+<section id="s4">
+  <div class="sec-head"><div class="sec-num">4</div><h2 class="title">はじめ方（たった3ステップ）</h2></div>
+  <div class="steps">
+    <div class="step"><div class="body">
+      <h3>サイトを開く</h3>
+      <p>パソコンのブラウザで <strong>claude.ai/design</strong> を開きます。または、Claudeの画面の左側メニューから「Design」をタップしてもOK。（有料プランでログインしている必要があります）</p>
+    </div></div>
+    <div class="step"><div class="body">
+      <h3>「プロジェクト」を作って、やりたいことを書く</h3>
+      <p>新しいプロジェクト（作業の箱）を作り、左のチャット欄に<strong>作りたいものを日本語で説明</strong>します。例：「文化祭の告知ポスターを作って。テーマは青空、明るい雰囲気で」</p>
+    </div></div>
+    <div class="step"><div class="body">
+      <h3>できた絵を見て、なおしてもらう</h3>
+      <p>右のキャンバスにデザインが出てきます。気になるところは「もっと大きく」「色を赤に」と<strong>何度でもお願い</strong>。納得できたら、最後にファイルとして書き出したり、人に共有したりします。</p>
+    </div></div>
+  </div>
+  <div class="tatoe">
+    <b>💡 コツは「まず作らせてから直す」</b><br>
+    最初から完ぺきを目指さなくて大丈夫。とりあえず1個作ってもらい、そこから「ここを直して」を重ねるのが、いちばん早くて楽な進め方です。
+  </div>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 5 ===== -->
+<section id="s5">
+  <div class="sec-head"><div class="sec-num">5</div><h2 class="title">基本の使い方（4つの操作）</h2></div>
+  <p class="lead">デザインを直すやり方は、おもに4つです。場面で使い分けましょう。</p>
+  <div class="ops">
+    <div class="op"><span class="ico">💬</span><h3>① チャットで指示する</h3><p>「全体をもっと大人っぽく」など、<b>大きな変更</b>はチャット欄でお願いします。</p></div>
+    <div class="op"><span class="ico">📌</span><h3>② フセンを貼る（インラインコメント）</h3><p>画面の部品を<b>クリックして直接メモ</b>。「ここの文字だけ青に」など<b>細かい変更</b>に便利。</p></div>
+    <div class="op"><span class="ico">🎚️</span><h3>③ ツマミで微調整（Tweaks）</h3><p>色・文字の大きさ・すき間などを、<b>スライダーをスーッと動かして</b>その場で調整できます。</p></div>
+    <div class="op"><span class="ico">✏️</span><h3>④ 手描きで伝える（Draw）</h3><p>キャンバスに<b>直接ぐるっと丸を描いて</b>「ここ！」と場所を示すこともできます。</p></div>
+  </div>
+  <div class="note">
+    <b>使い分けのコツ：</b> ざっくり大きく変えたいなら<b>①チャット</b>、ピンポイントで直したいなら<b>②フセン</b>。この2つを覚えればもう十分です。
+  </div>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 6 ===== -->
+<section id="s6">
+  <div class="sec-head"><div class="sec-num">6</div><h2 class="title">AIに渡せる「材料」</h2></div>
+  <p class="lead">文字でお願いするだけでなく、<strong>お手本やデータを渡す</strong>と、もっと思いどおりに作ってくれます。</p>
+  <div class="grid">
+    <div class="card"><span class="ico">⌨️</span><div class="ttl">文章で説明</div><div class="desc">「○○なポスターを作って」と日本語で書く</div></div>
+    <div class="card"><span class="ico">🖼️</span><div class="ttl">画像・スクショ</div><div class="desc">「こんな感じにして」とお手本の写真を見せる</div></div>
+    <div class="card"><span class="ico">📄</span><div class="ttl">資料ファイル</div><div class="desc">Word・パワポ・Excel・PDFを読みこませる</div></div>
+    <div class="card"><span class="ico">🌐</span><div class="ttl">Webページの部品</div><div class="desc">自分のサイトから見た目を「キャプチャ」して取りこむ</div></div>
+    <div class="card"><span class="ico">🎴</span><div class="ttl">Figmaファイル</div><div class="desc">他のデザイン道具で作ったものを読みこむ</div></div>
+    <div class="card"><span class="ico">💻</span><div class="ttl">プログラム（上級）</div><div class="desc">アプリの中身を見せて、見た目をそろえる</div></div>
+  </div>
+  <p class="kana">※ Word=DOCX、パワポ=PPTX、Excel=XLSX という種類のファイルのことです。</p>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 7 ===== -->
+<section id="s7">
+  <div class="sec-head"><div class="sec-num">7</div><h2 class="title">「デザインシステム」って何？</h2></div>
+  <p class="lead">むずかしそうな言葉ですが、中身はかんたん。<strong>「色・文字・ボタンの“おそろいルール”セット」</strong>のことです。</p>
+  <div class="tatoe">
+    <b>💡 たとえると…</b><br>
+    学校の制服のようなもの。「うちの学校はこの色・このデザイン」と一度決めておけば、だれが何を作っても<b>見た目がそろってバラバラにならない</b>。Claude Designは、このルールを一度覚えると、次から作るもの全部に<b>自動で同じルールを当てはめて</b>くれます。
+  </div>
+  <p>会社やチームで使うときに便利な機能です。ロゴや過去の資料を読みこませると、AIが「この会社はこの色づかいだな」と自動で読みとって、おそろいルールを作ってくれます。<strong>一人で軽く使うだけなら、最初は気にしなくてOK</strong>です。</p>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 8 ===== -->
+<section id="s8">
+  <div class="sec-head"><div class="sec-num">8</div><h2 class="title">作ったものの出し方</h2></div>
+  <p class="lead">完成したら、いろいろな形で「外に出す（書き出す）」ことができます。使いたい場所に合わせて選びましょう。</p>
+  <div class="grid">
+    <div class="card"><span class="ico">📕</span><div class="ttl">PDF</div><div class="desc">印刷や配布にぴったりの定番ファイル</div></div>
+    <div class="card"><span class="ico">📊</span><div class="ttl">PowerPoint（PPTX）</div><div class="desc">パワポで開いて続きを編集できる</div></div>
+    <div class="card"><span class="ico">🎨</span><div class="ttl">Canvaへ送る</div><div class="desc">デザイン道具「Canva」に送って自由に編集</div></div>
+    <div class="card"><span class="ico">🌐</span><div class="ttl">HTMLファイル</div><div class="desc">そのままWebページとして使える形</div></div>
+    <div class="card"><span class="ico">🗂️</span><div class="ttl">ZIPでダウンロード</div><div class="desc">まとめてパソコンに保存</div></div>
+    <div class="card"><span class="ico">🔗</span><div class="ttl">リンクで共有</div><div class="desc">「見るだけ／コメント／編集」を選んで人に渡せる</div></div>
+  </div>
+  <div class="note">
+    <b>🔁 Canvaとはケンカしません。</b> Claude Designで土台を作って、こまかい仕上げはCanvaで——という<b>合わせワザ</b>ができます。さらに、本格的にアプリにしたいときは、プログラムを書くAI「Claude Code」へバトンタッチもできます。
+  </div>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 9 ===== -->
+<section id="s9">
+  <div class="sec-head"><div class="sec-num">9</div><h2 class="title">上手に使う 5つのコツ</h2></div>
+  <ul class="tips">
+    <li><strong>まずシンプルに作って、あとから足す。</strong> 最初から盛りこみすぎず、土台→かざり の順で。</li>
+    <li><strong>直してほしいことは具体的に。</strong> 「いい感じにして」より「文字どうしのすき間を少しせまく」のほうが伝わります。</li>
+    <li><strong>2〜3案いっしょに作らせて見くらべる。</strong> いちばん早く「これ！」が見つかります。</li>
+    <li><strong>スマホでも見るなら最初に言う。</strong> 「スマホでも見やすくして」と伝えると形をうまく整えてくれます。</li>
+    <li><strong>AIに採点もしてもらう。</strong> 「色の見やすさや使いやすさを評価して」と頼むと、改善点を教えてくれます。</li>
+  </ul>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 10 ===== -->
+<section id="s10">
+  <div class="sec-head"><div class="sec-num">10</div><h2 class="title">気をつけること（できないこと）</h2></div>
+  <p class="lead">とても便利ですが、まだ「お試し公開」中。苦手なこともあります。先に知っておくとガッカリしません。</p>
+  <ul class="cautions">
+    <li><strong>部品を手でドラッグして動かせない。</strong> 「もう少し右に」など、<b>言葉でお願いする</b>必要があります。</li>
+    <li><strong>1週間の使える量に上限がある。</strong> たくさん直すと早めに届くことも。大事な作品優先で。</li>
+    <li><strong>プロ向けの細かい配置調整は苦手。</strong> ミリ単位できっちり並べたいときは、専用ソフト（Figmaなど）のほうが得意です。</li>
+    <li><strong>たまに見た目がそろわないことがある。</strong> 色や文字が少しズレることがあるので、最後に見直しを。</li>
+    <li><strong>フセン(コメント)が消えることがある。</strong> 大事な指示は、念のためチャット欄にも書いておくと安心です。</li>
+  </ul>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 11 ===== -->
+<section id="s11">
+  <div class="sec-head"><div class="sec-num">11</div><h2 class="title">むずかしい言葉 へんしんコーナー</h2></div>
+  <p class="lead">このガイドや画面に出てくる言葉を、やさしい言いかえにしました。</p>
+  <dl class="glossary">
+    <div class="gl"><dt>プロトタイプ</dt><dd>本物そっくりの「お試し版」。ボタンを押すと動く見本のこと。</dd></div>
+    <div class="gl"><dt>UI（ユーアイ）</dt><dd>アプリやサイトの「操作する画面の見た目」。ボタンやメニューの配置のこと。</dd></div>
+    <div class="gl"><dt>LP（エルピー）</dt><dd>商品やイベントを1ページにまとめた、縦に長い紹介Webページ。</dd></div>
+    <div class="gl"><dt>キャンバス</dt><dd>作ったデザインが映る、大きな画用紙の部分（画面の右側）。</dd></div>
+    <div class="gl"><dt>インラインコメント</dt><dd>画面の部品に直接「フセン」を貼って、「ここを直して」と伝える機能。</dd></div>
+    <div class="gl"><dt>デザインシステム</dt><dd>色・文字・ボタンの「おそろいルール」セット。制服のようなもの。</dd></div>
+    <div class="gl"><dt>エクスポート（書き出し）</dt><dd>作ったものを、PDFやパワポなど別の形のファイルにして外に出すこと。</dd></div>
+    <div class="gl"><dt>レスポンシブ</dt><dd>スマホでもパソコンでも見やすいように、形が自動で変わること。</dd></div>
+    <div class="gl"><dt>リサーチプレビュー</dt><dd>「お試し公開」のこと。みんなに使ってもらいながら改良している段階。</dd></div>
+  </dl>
+</section>
+
+<hr class="soft">
+
+<!-- ===== 12 まとめ ===== -->
+<section id="s12">
+  <div class="cta">
+    <h2>🚀 まとめ・最初の一歩</h2>
+    <p>Claude Designは、<strong>「日本語でお願いするだけで、見た目のあるものを作ってくれるAIの相棒」</strong>。絵が描けなくても、デザインの知識がなくても大丈夫です。</p>
+    <p>むずかしく考えず、まずは小さなものから。<br>「自分の好きな○○を紹介するポスターを1枚作って」——この一言から始めてみましょう。</p>
+    <a class="go" href="https://claude.ai/design" target="_blank" rel="noopener">claude.ai/design を開いてみる →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p class="logo">はじめてのClaude Design ガイド</p>
+  <p>作成：2026年5月29日 ／ RYOSEIWORLD合同会社<br>
+  ※ Claude Design は Anthropic 社のサービスです。仕様は「お試し公開」中のため変わることがあります。</p>
+</footer>
+
+</body>
+</html>
